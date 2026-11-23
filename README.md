@@ -11,3 +11,7 @@ This is the standalone Express server for Web Development Assignment 5. It is in
 The server exposes Lab 5 endpoints such as `/lab5/welcome` and Kambaz endpoints including `/api/courses` and `/api/courses/:courseId/modules`.
 
 For the client, set `NEXT_PUBLIC_HTTP_SERVER=http://localhost:4000` in its `.env.local` file.
+
+## Render deployment
+
+The included `render.yaml` deploys the `a5` branch as a Node web service. After Render gives you a public service URL, set the client's `NEXT_PUBLIC_HTTP_SERVER` environment variable to that URL before deploying the client to Vercel.
