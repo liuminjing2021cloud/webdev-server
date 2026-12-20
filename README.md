@@ -1,17 +1,7 @@
-# WebDev A5 Server
+# WebDev Chapter 6
 
-This is the standalone Express server for Web Development Assignment 5. It is intentionally a sibling of the Next.js `webdev-client` project, not a folder inside it.
+Use Node 22. Run npm ci and npm start with DATABASE_CONNECTION_STRING set to a dedicated local or Atlas MongoDB connection. The app uses webdev_ch6 and seeds demo records on empty collections. Only use disposable class data because the grading API provides public CRUD. Visit /lab6/status to verify the connection.
 
-## Run locally
+Run npm run typecheck and npm test. The integration suite starts an isolated MongoDB process and disconnects and reconnects between writes and reads.
 
-1. Run `npm install`.
-2. Copy `.env.example` to `.env` if you need a port other than 4000.
-3. Run `npm run dev`.
-
-The server exposes Lab 5 endpoints such as `/lab5/welcome` and Kambaz endpoints including `/api/courses` and `/api/courses/:courseId/modules`.
-
-For the client, set `NEXT_PUBLIC_HTTP_SERVER=http://localhost:4000` in its `.env.local` file.
-
-## Render deployment
-
-The included `render.yaml` deploys the `a5` branch as a Node web service. After Render gives you a public service URL, set the client's `NEXT_PUBLIC_HTTP_SERVER` environment variable to that URL before deploying the client to Vercel.
+Deploy render.yaml as a new free service from ch6. Supply the connection string as a secret on Render. Configure the client preview variable NEXT_PUBLIC_HTTP_SERVER with the resulting HTTPS origin.
