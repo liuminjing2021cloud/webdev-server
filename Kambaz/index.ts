@@ -110,6 +110,10 @@ export default function Kambaz(app: Express) {
       configured: Boolean(process.env.DATABASE_CONNECTION_STRING),
     }),
   );
+  app.use(["/api", "/lab6/todos"], (_req, res, next) => {
+    if (mongoose.connection.readyState === 1) return next();
+    res.status(503).json({ error: "Database unavailable" });
+  });
   function resource(
     path: string,
     collection: Model<any>,

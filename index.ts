@@ -1,6 +1,6 @@
 import cors from "cors";
 import express from "express";
-import Kambaz, {connect} from "./Kambaz/index.js";
+import Kambaz, { connect } from "./Kambaz/index.js";
 import Lab5 from "./Lab5/index.js";
 
 const app = express();
@@ -16,7 +16,17 @@ app.get("/", (_req, res) => {
 Lab5(app);
 Kambaz(app);
 
-await connect(process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/webdev_ch6");
 app.listen(port, () => {
   console.log(`WebDev server listening on port ${port}`);
 });
+
+const uri = process.env.DATABASE_CONNECTION_STRING ||
+  (process.env.RENDER ? undefined : "mongodb://127.0.0.1:27017/webdev_ch6");
+if (uri) {
+  connect(uri).catch(() => {
+    console.error("MongoDB unavailable. Check the database configuration and network access.");
+    process.exit(1);
+  });
+} else {
+  console.warn("DATABASE_CONNECTION_STRING not set. Database routes are unavailable.");
+}
